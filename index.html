@@ -429,7 +429,7 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
   <span class="sp"></span>
   <button class="mini-tag" id="btnExport" style="font-size:12px;padding:5px 12px" title="导出当前页面为 16:9 PNG，用于汇报材料">导出图片</button>
   <span class="export-pill" id="exportPill"></span>
-  <button class="mini-tag" id="btnReport" style="font-size:12px;padding:5px 12px">管理层价值汇报视图</button>
+  <button class="mini-tag" id="btnReport" style="font-size:12px;padding:5px 12px">行业版定制锚点</button>
 </div>
 
 <div class="app">
@@ -16424,7 +16424,7 @@ function bindSkills(){
 function renderReport(){
   const c=C();
   const rows=c.valueTable.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
-  openDrawer('管理层汇报 · '+c.clientFull+' 定制价值', `
+  openDrawer('行业版定制锚点 · '+c.clientFull, `
     <p style="font-size:14px;color:var(--ink2);margin-top:0;line-height:1.8">${esc(c.reportIntro)}</p>
     <div class="report-grid">${c.pillars.map((p,i)=>`<div class="rc"><h4><span class="num">${i+1}</span>${esc(p[0])}</h4><p>${esc(p[1])}</p></div>`).join('')}</div>
     <h4 class="h4">痛点 → Agent 解法 → 解放的高价值工作</h4>
@@ -16533,7 +16533,7 @@ async function exportPNG(){
     inner.style.cssText=`width:${W}px;height:${H}px;position:relative;overflow:hidden;transform-origin:top left;`;
     const drawerOn=$('#drawer').classList.contains('on');
     inner.appendChild(clone);
-    // 若当前打开了抽屉（如「管理层价值汇报视图」），一并纳入导出快照
+    // 若当前打开了抽屉（如「行业版定制锚点」），一并纳入导出快照
     let drClone=null;
     if(drawerOn){
       const ov=$('#overlay').cloneNode(true);
@@ -16637,7 +16637,7 @@ $('#btnNew').onclick=()=>{S.view='home';render();$('#prompt')?.focus();};
 $('#brandBanner').onclick=()=>{const c=C();openDrawer('品牌定制与数据安全 · '+c.clientFull,
   `<div class="kv"><span class="k">部署形态</span><span class="v">${esc(c.deploy)}</span><span class="k">品牌呈现</span><span class="v">${esc(c.clientFull)} LOGO + 专属专家团 + 专属知识库</span><span class="k">权限模型</span><span class="v">继承岗位权限 · 自动授权关闭 · 最小授权</span><span class="k">数据流向</span><span class="v">${esc(c.dataFlow)}</span></div>
    <h4 class="h4">安全与隐私机制</h4><ul class="bullets">${c.securityList.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
-  `<button class="primary-btn" onclick="closeDrawer();renderReport()">查看管理层价值汇报</button>`);};
+  `<button class="primary-btn" onclick="closeDrawer();renderReport()">查看行业版定制锚点</button>`);};
 $('#btnReport').onclick=renderReport;
 $('#btnExport').onclick=exportPNG;
 $('#dClose').onclick=closeDrawer;
