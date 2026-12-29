@@ -795,6 +795,17 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
 .tpl-powered{font-size:10.5px;color:var(--ink4);font-weight:400}
 .cl-powered{margin-left:auto;font-size:10px;color:var(--ink4);white-space:nowrap}
 
+
+/* ===== LOGO 密度收敛：轻量品牌标记替代重复 LOGO ===== */
+.pg-brandmark{width:8px;height:8px;border-radius:3px;background:var(--brand);flex:none;display:inline-block}
+.pg-brandbar .pg-brandmark{margin-right:2px}
+.pg-pick .pg-brandmark,.pg-app .bd .pg-brandmark{width:18px;height:4px;border-radius:2px;display:block;margin-bottom:9px}
+.pg-dr-brand .pg-brandmark{width:5px;height:16px;border-radius:3px}
+.brand-monogram{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.tpl-brandmark{width:9px;height:9px;border-radius:3px;background:var(--brand);flex:none;display:inline-block}
+.pg-detail-top .pg-brandmark{width:4px;height:14px;border-radius:2px}
+.brand-banner .cname{background:var(--brand);color:#fff;border-color:var(--brand)}
+
 </style>
 </head>
 <body data-client="ccb">
@@ -16447,7 +16458,7 @@ const skillSVG = '<svg class="skill-ico" aria-hidden="true" xmlns="http://www.w3
 const micSVG = '<svg class="mic-ico" aria-hidden="true" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M529.066667 256a102.4 102.4 0 0 0-102.4 102.4v136.533333a102.4 102.4 0 0 0 204.8 0v-136.533333a102.4 102.4 0 0 0-102.4-102.4z m0-51.2a153.6 153.6 0 0 1 153.6 153.6v136.533333a153.6 153.6 0 1 1-307.2 0v-136.533333A153.6 153.6 0 0 1 529.066667 204.8z" fill="currentColor"></path><path d="M501.6576 793.6v-35.6352A247.5008 247.5008 0 0 1 281.6 512a25.6 25.6 0 0 1 51.2 0 196.266667 196.266667 0 0 0 392.533333 0 25.6 25.6 0 1 1 51.2 0 247.466667 247.466667 0 0 1-223.675733 246.340267v35.259733h132.608a25.6 25.6 0 0 1 0 51.2H375.466667a25.6 25.6 0 1 1 0-51.2h126.190933z" fill="currentColor"></path></svg>';
 const attachSVG = '<svg class="attach-ico" aria-hidden="true" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M682.624 693.312a32 32 0 0 1 0 64H341.312a32 32 0 0 1 0-64h341.312zM682.624 522.688a32 32 0 1 1 0 64H341.312a32 32 0 0 1 0-64h341.312zM426.624 352a32 32 0 0 1 0 64H341.312a32 32 0 0 1 0-64h85.312z" fill="#2A4DD0"></path><path d="M603.648 53.952a32.128 32.128 0 0 1 10.56 4.288l1.536 0.96a31.808 31.808 0 0 1 4.224 3.456l256 256a32.064 32.064 0 0 1 9.408 22.656v512A117.44 117.44 0 0 1 768 970.624H256a117.312 117.312 0 0 1-117.312-117.312V170.624A117.376 117.376 0 0 1 256 53.312h341.376l6.272 0.64zM256 117.312a53.376 53.376 0 0 0-53.312 53.312v682.688a53.312 53.312 0 0 0 53.312 53.312h512a53.44 53.44 0 0 0 53.376-53.312v-480H597.312a32 32 0 0 1-32-32v-224H256z m373.312 192h146.816L629.312 162.496v146.816z" fill="#2A4DD0"></path></svg>';
 const clientLogo = () => { const c=C(); const img=LOGO_MAP[c.logoImg]?`<img class="logo" src="${LOGO_MAP[c.logoImg]}" alt="${esc(c.clientFull)}">`:''; return img+`<span class="cname">${esc(c.short)}</span>`; };
-const cardLogo = () => { const c=C(); const img=LOGO_MAP[c.logoImg]?`<img src="${LOGO_MAP[c.logoImg]}" alt="${esc(c.clientFull)}">`:''; return `<div class="logo-box" style="padding:6px">${img}<span class="cname">${esc(c.short)}</span></div>`; };
+const cardLogo = () => `<div class="logo-box" style="padding:6px"><span class="brand-monogram">${esc(C().short.slice(0,1))}</span><span class="cname">${esc(C().short)}</span></div>`;
 const logoWord = () => C().logoImg === 'wind' ? '<span class="logo-word">Win.d</span>' : '';
 
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2400); }
@@ -16531,7 +16542,7 @@ function renderShell(){
   $('#sbBrand').innerHTML = sbBrandHTML();
   $('#clientSeg').innerHTML = Object.entries(DATA).map(([k,v])=>`<button class="${k===S.client?'on':''}" data-c="${k}">${esc(v.short)}</button>`).join('');
   $('#protoSeg').innerHTML = [["home", "首页"], ["experts", "数字员工"], ["skills", "技能"], ["wiki", "Wiki"], ["data", "数据"], ["worklib", "工作库"], ["review", "任务审阅"], ["client", "客户端工作台"], ["audit", "AI 审阅"]].map(([v,t])=>`<button class="${S.view===v?'on':''}" data-p="${v}">${t}</button>`).join('');
-  $('#sbClient').innerHTML = (LOGO_MAP[c.logoImg]?`<img class="logo-mini" src="${LOGO_MAP[c.logoImg]}" alt="${esc(c.short)}">`:'')+`<span class="cname">${esc(c.short)}</span>`;
+  $('#sbClient').innerHTML = `<span class="cname">${esc(c.short)}</span>`;
   $('#newTag').textContent = c.short;
   $('#btnNew').classList.toggle('on', S.view==='home');
   $('#nav').innerHTML = [...c.nav, ...(EXTRA_NAV[S.client]||[])].map(n=>`<button class="nav-item ${S.view===n.view?'on':''}" data-view="${n.view}" data-label="${esc(n.label)}">
@@ -16540,7 +16551,7 @@ function renderShell(){
   $('#userAvatar').textContent = c.user.name[0];
   $('#userName').textContent = c.user.name;
   $('#userDept').textContent = c.user.dept;
-  $('#brandBanner').innerHTML = `${clientLogo()}<span>${esc(c.clientFull)} · 专属定制版</span><span class="sep"></span><span>${esc(c.bannerNote)}</span><span class="powered">由 WPS Comate 提供技术支持</span><span class="arrow">›</span>`;
+  $('#brandBanner').innerHTML = `<span class="cname">${esc(c.short)}</span><span>${esc(c.clientFull)} · 专属定制版</span><span class="sep"></span><span>${esc(c.bannerNote)}</span><span class="powered">由 WPS Comate 提供技术支持</span><span class="arrow">›</span>`;
 }
 
 /* ==================== HOME ==================== */
@@ -16616,7 +16627,7 @@ function renderHome(){
   <div class="sec-head"><h3>推荐指令</h3></div>
   <div class="cmd-grid">${cmdList.map((t,i)=>`<button class="cmd-card" data-cmd="${esc(t)}"><span>${esc((shortList&&shortList[i])||t)}</span><span class="arr">↗</span></button>`).join('')}</div>
   <div class="sec-head"><h3>推荐模板</h3><button class="more" id="btnMoreTpl">更多 ›</button></div>
-  <div class="tpl-grid">${tplList.map((t,i)=>`<button class="tpl-card" data-tpl="${esc(t.title)}">${tplShot(t,i)}<div class="tpl-sign"><span class="tpl-title">${esc(t.title)}</span><span class="tpl-by">${miniClientLogo()}<span>${esc(c.short)}专属方案</span><span class="tpl-powered">· WPS Comate 技术支持</span></span></div></button>`).join('')}</div>`;
+  <div class="tpl-grid">${tplList.map((t,i)=>`<button class="tpl-card" data-tpl="${esc(t.title)}">${tplShot(t,i)}<div class="tpl-sign"><span class="tpl-title">${esc(t.title)}</span><span class="tpl-by"><span class="tpl-brandmark"></span><span>${esc(c.short)}专属方案</span><span class="tpl-powered">· WPS Comate 技术支持</span></span></div></button>`).join('')}</div>`;
 }
 function bindHome(){
   $$('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=+b.dataset.mode; S.scene=0; S.result=null; render();});
@@ -16870,8 +16881,8 @@ function pgChip(t,on,act,val){ return `<button class="pg-chip ${on?'on':''}" dat
 /* 客户官方 LOGO：所有图示统一取 LOGO_MAP，与客户名称严格对照 */
 function pgLogo(cls){ const c=C(), src=LOGO_MAP[c.logoImg];
   return src?`<img class="${cls||'pg-logo'}" src="${src}" alt="${esc(c.clientFull)}">`:`<span class="pg-mini">${esc(c.short)}</span>`; }
-function pgBrandBar(){ return `<div class="pg-brandbar">${pgLogo('pg-logo')}<span>${esc(C().short)}</span></div>`; }
-function pgDrBrand(){ return `<div class="pg-dr-brand">${pgLogo('pg-logo')}<span>${esc(C().clientFull)} · 专属品牌标识</span></div>`; }
+function pgBrandBar(){ return `<div class="pg-brandbar"><span class="pg-brandmark"></span><span>${esc(C().short)} 专属</span></div>`; }
+function pgDrBrand(){ return `<div class="pg-dr-brand"><span class="pg-brandmark"></span><span>${esc(C().clientFull)} · 专属定制版</span></div>`; }
 
 /* ---------- 工作库 ---------- */
 function renderWorklib(){
@@ -16898,7 +16909,7 @@ function renderWorklib(){
         <div class="pv">${pgBrandBar()}<i></i><i></i><i></i><i></i><i></i></div></div>
       <div class="pg-sec-t">精选</div>
       <div class="pg-picks">${p.picks.map((x,i)=>`<div class="pg-pick" data-kb="${esc(x.title)}" data-pg="pg-card" data-t="${esc(x.title)}"><span class="star">☆</span>
-        ${pgLogo('pg-pick-logo')}<span class="tg" style="background:${i?'#FFF4E4':'#EAF3FF'};color:${i?'#B45309':'#0B57D0'}">${esc(x.tag)}</span>
+        <span class="pg-brandmark"></span><span class="tg" style="background:${i?'#FFF4E4':'#EAF3FF'};color:${i?'#B45309':'#0B57D0'}">${esc(x.tag)}</span>
         <h4>${esc(x.title)}</h4><p>${esc(x.desc)}</p><span class="n">${x.uses}</span><span class="u">${esc(x.unit)}</span></div>`).join('')}</div>
       <div class="pg-chips">${p.cats.map(x=>pgChip(x,S.wkCat===x,'wk-cat',x)).join('')}</div>
       <div class="pg-apps ${S.wkView==='list'?'list':''}">${plaza.map(a=>pgAppCard(a)).join('')||'<div class="pg-empty">该分类暂无应用</div>'}</div>`;
@@ -16910,7 +16921,7 @@ function renderWorklib(){
         <div class="pg-vt"><button class="${S.wkView==='grid'?'on':''}" data-pg="wk-view" data-v="grid">▦</button><button class="${S.wkView==='list'?'on':''}" data-pg="wk-view" data-v="list">≡</button></div></div></div>
       <div class="pg-apps ${S.wkView==='list'?'list':''}">${apps.map(a=>pgAppCard(a)).join('')||'<div class="pg-empty">暂无符合条件的应用</div>'}</div>`;
   }
-  return `<div class="pg"><div class="pg-hd"><div><h1>工作库 ${pgLogo('pg-logo')}<span class="pg-mini">${esc(PG().short)}</span></h1><p>${esc(p.subtitle)}</p></div>
+  return `<div class="pg"><div class="pg-hd"><div><h1>工作库 <span class="pg-mini">${esc(PG().short)}</span></h1><p>${esc(p.subtitle)}</p></div>
     <div class="pg-hd-r"><input class="pg-search" id="wkSearch" placeholder="${t1==='文件'?'搜索文件名称':'搜索应用'}" value="${esc(S.wkQuery)}">
     <button class="pg-btn pri" data-pg="wk-new">＋ 新建应用</button></div></div>
     <div class="pg-tabs1">${p.tabs1.map(x=>`<button class="${t1===x?'on':''}" data-pg="wk-t1" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
@@ -16933,25 +16944,25 @@ function renderWiki(){
   const p=PG().wiki;
   if(S.wikiSpace!==null && S.wikiSpace!==undefined) return renderWikiDetail(p);
   const sp=p.spaces.filter(x=>x.team===(S.wikiTab==='团队 Wiki')&&(!S.wikiQuery||x.name.includes(S.wikiQuery)));
-  return `<div class="pg"><div class="pg-hd"><div><h1>Wiki 空间 ${pgLogo('pg-logo')}<span class="pg-mini">${esc(PG().short)}</span></h1><p>${esc(p.subtitle)} ⓘ</p></div>
+  return `<div class="pg"><div class="pg-hd"><div><h1>Wiki 空间 <span class="pg-mini">${esc(PG().short)}</span></h1><p>${esc(p.subtitle)} ⓘ</p></div>
     <div class="pg-hd-r"><input class="pg-search" id="wikiSearch" placeholder="搜索 Wiki 空间" value="${esc(S.wikiQuery)}">
     <button class="pg-btn line" data-pg="wiki-set">个人 Wiki 设置</button><button class="pg-btn pri" data-pg="wiki-new">＋ 新建 Wiki</button></div></div>
     <div class="pg-tabs1">${p.tabs.map(x=>`<button class="${S.wikiTab===x?'on':''}" data-pg="wiki-tab" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <div class="pg-spaces">${sp.map((x,i)=>`<div class="pg-space" data-kb="${esc(x.name)}" data-pg="wiki-open" data-v="${esc(x.name)}">
-      <span class="more">···</span><div class="ic">${pgLogo('pg-logo')}</div><h4>${esc(x.name)}</h4><p>${esc(x.desc)}</p></div>`).join('')||'<div class="pg-empty">暂无 Wiki 空间</div>'}</div></div>`;
+      <span class="more">···</span><div class="ic">▤</div><h4>${esc(x.name)}</h4><p>${esc(x.desc)}</p></div>`).join('')||'<div class="pg-empty">暂无 Wiki 空间</div>'}</div></div>`;
 }
 function renderWikiDetail(p){
   const d=p.detail, name=p.spaces[Math.min(S.wikiSpace,p.spaces.length-1)].name;
   if(S.wikiDTab==='Wiki预览'){
-    return `<div class="pg"><div class="pg-back" data-pg="wiki-back">‹ 返回空间列表　<b>${esc(name)}</b>${pgLogo('pg-filebrand')}</div>
+    return `<div class="pg"><div class="pg-back" data-pg="wiki-back">‹ 返回空间列表　<b>${esc(name)}</b></div>
       <div class="pg-tabs1">${d.tabs.map(x=>`<button class="${S.wikiDTab===x?'on':''}" data-pg="wiki-dtab" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
       <div class="pg-banner" style="margin-top:20px"><div class="l"><div class="tag">${esc(PG().short)} · Wiki 预览</div>
         <h2>${esc(name)}</h2><p>${d.preview.map(esc).join('　·　')}；权限随检索生效，引用溯源到原文页码。</p>
         <div class="use">${esc(C().securityShort)}</div></div><div class="pv">${pgBrandBar()}<i></i><i></i><i></i><i></i></div></div>
-      <div class="pg-sec-t">已索引文件</div><div class="pg-apps">${d.files.slice(0,8).map(f=>`<div class="pg-app" data-kbrow="0" data-pg="pg-wikifile" data-t="${esc(f.name)}"><div class="bd">${pgLogo('pg-pick-logo')}<div class="tt">${esc(f.name)}</div><div class="ds">${esc(f.source)}</div><div class="ft">${esc(f.status)}</div></div></div>`).join('')}</div></div>`;
+      <div class="pg-sec-t">已索引文件</div><div class="pg-apps">${d.files.slice(0,8).map(f=>`<div class="pg-app" data-kbrow="0" data-pg="pg-wikifile" data-t="${esc(f.name)}"><div class="bd"><span class="pg-brandmark"></span><div class="tt">${esc(f.name)}</div><div class="ds">${esc(f.source)}</div><div class="ft">${esc(f.status)}</div></div></div>`).join('')}</div></div>`;
   }
   const files=d.files.filter(f=>(S.wikiCat==='全部'||S.wikiCat==='未归类文件')&&(!S.wikiQ||f.name.includes(S.wikiQ)));
-  return `<div class="pg"><div class="pg-back" data-pg="wiki-back">‹ 返回空间列表　<b>${esc(name)}</b>${pgLogo('pg-filebrand')}</div>
+  return `<div class="pg"><div class="pg-back" data-pg="wiki-back">‹ 返回空间列表　<b>${esc(name)}</b></div>
     <div class="pg-tabs1">${d.tabs.map(x=>`<button class="${S.wikiDTab===x?'on':''}" data-pg="wiki-dtab" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <div class="pg-tip">ⓘ ${esc(d.tip)}<span class="act" data-pg="wiki-confirm">确认编缉规则</span></div>
     <div class="pg-detail-body">
@@ -16959,7 +16970,7 @@ function renderWikiDetail(p){
         ${d.cats.map(x=>`<button class="${S.wikiCat===x?'on':''}" data-pg="wiki-cat" data-v="${esc(x)}">${esc(x)}</button>`).join('')}
         <div class="sh" style="margin-top:20px"><span>${esc(d.subscribe)}</span><span>＋</span></div><div class="sub">暂无订阅计划</div></aside>
       <div class="pg-detail-main">
-        <div class="pg-detail-top">${pgLogo('pg-filebrand')}<b>全部文件 ${d.files.length}个文件</b>
+        <div class="pg-detail-top"><span class="pg-brandmark"></span><b>全部文件 ${d.files.length}个文件</b>
           <input class="pg-search" id="wikiQ" placeholder="搜索信息源" value="${esc(S.wikiQ)}">
           <span class="sp" style="flex:1"></span>
           <button class="pg-btn line sm" data-pg="wiki-set">设置</button>
@@ -16977,13 +16988,13 @@ function renderData(){
   if(S.dataTab==='我的') items=items.filter(x=>x.owner===me);
   if(S.dataTab==='共享') items=items.filter(x=>x.owner!==me);
   if(S.dataTab==='收藏') items=items.filter((_,i)=>i%3===0);
-  return `<div class="pg"><div class="pg-hd"><div><h1>数据 ${pgLogo('pg-logo')}<span class="pg-mini">${esc(PG().short)}</span></h1><p>${esc(p.subtitle)}</p></div>
+  return `<div class="pg"><div class="pg-hd"><div><h1>数据 <span class="pg-mini">${esc(PG().short)}</span></h1><p>${esc(p.subtitle)}</p></div>
     <div class="pg-hd-r"><input class="pg-search" id="dataSearch" placeholder="搜索资料" value="${esc(S.dataQuery)}">
     <button class="pg-btn pri" data-pg="data-new">＋ 新建</button></div></div>
     <div class="pg-tabs1">${p.tabs.map(x=>`<button class="${S.dataTab===x?'on':''}" data-pg="data-tab" data-v="${esc(x)}">${esc(x)}</button>`).join('')}<button data-pg="data-addtab">＋</button></div>
     <div class="pg-data-hd"><span>标题</span><span>所有者</span><span>创建时间</span><span>最近访问 ↓</span><span></span></div>
     ${items.map((x,i)=>`<div class="pg-data-row" data-kbrow="${i}" data-pg="pg-datarow" data-t="${esc(x.title)}">
-      <div class="tt"><span class="dot pg-brand-dot" style="border-color:${x.color}">${pgLogo('pg-logo')}</span><span>${esc(x.title)}</span><span class="pg-badge ${x.status==='已连接'?'g':'b'}">${esc(x.status)}</span></div>
+      <div class="tt"><span class="dot" style="background:${x.color}">${esc(x.domain.slice(0,1))}</span><span>${esc(x.title)}</span><span class="pg-badge ${x.status==='已连接'?'g':'b'}">${esc(x.status)}</span></div>
       <div class="ow"><i>◈</i>${esc(x.owner)}</div><div class="dt">${esc(x.created)}</div><div class="dt">${esc(x.visited)}</div><div class="more">···</div></div>`).join('')||'<div class="pg-empty">暂无资料</div>'}
     <div class="pg-footer">—— ${esc(p.footer)} ——</div></div>`;
 }
@@ -17053,7 +17064,7 @@ function bindKB(view){ bindPages(view); }
 
 /* ==================== 原型视图（方案示例标准） ==================== */
 function P(){ return PROTOS[S.client]; }
-function protoLogo(){ const c=C(); const img=LOGO_MAP[c.logoImg]?`<img class="pf-logo" src="${LOGO_MAP[c.logoImg]}" alt="${esc(c.short)}">`:''; return img+`<span class="cname">${esc(c.short)}</span>`; }
+function protoLogo(){ return `<span class="cname">${esc(C().short)}</span>`; }
 function pfChip(t, cls){ return `<span class="pf-chip ${cls||'b'}">${esc(t)}</span>`; }
 
 /* ---------- 任务执行与审阅 ---------- */
