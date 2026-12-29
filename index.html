@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WPS Comate · KA 金融与专业服务客户专属工作台 Demo</title>
+<title>客户专属定制版 · 由 WPS Comate 提供技术支持</title>
 <style>
 :root{
   --bg:#F4F5F7; --side:#F5F5F7; --panel:#FFFFFF; --line:#E7E8EC; --line2:#D9DCE3;
@@ -774,13 +774,34 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
 .pg-filebrand{height:19px;max-width:82px;object-fit:contain;object-position:left center;vertical-align:middle;margin-left:7px}
 @media(max-width:1250px){.pg-apps{grid-template-columns:repeat(3,minmax(0,1fr))}.pg-spaces{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* ===== 客户专属定制版：客户品牌主导 / WPS Comate 弱化为技术支持 ===== */
+.sb-brand{flex-direction:column;align-items:flex-start;gap:1px;padding:14px 10px 6px}
+.sb-client-logo{display:flex;align-items:center;height:38px;width:100%}
+.sb-client-logo img{height:36px;max-width:186px;object-fit:contain;object-position:left center}
+.sb-client-name{font-size:15px;font-weight:700;letter-spacing:-.2px;color:var(--ink);line-height:1.4;margin-top:3px}
+.sb-powered{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink4);font-weight:500;margin-top:3px}
+.sb-powered .comate-mark{width:13px;height:13px;opacity:.5}
+.sb-brand .name{display:none}
+.hero-title{gap:18px}
+.hero-logo{height:54px;max-width:250px;object-fit:contain;object-position:center}
+.hero-powered{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--ink4);font-weight:500;margin:-14px 0 26px}
+.hero-powered .comate-mark{width:13px;height:13px;opacity:.55}
+.brand-banner{padding:9px 20px;font-size:14px;font-weight:700;gap:12px}
+.brand-banner .logo{height:30px;width:auto;max-width:150px;object-fit:contain}
+.brand-banner .cname{height:22px;font-size:12px}
+.brand-banner .powered{font-size:10.5px;font-weight:500;color:var(--ink4);border-left:1px solid var(--brand-line);padding-left:10px}
+.tpl-by .pg-logo{height:15px;max-width:60px;object-fit:contain;object-position:left center}
+.tpl-powered{font-size:10.5px;color:var(--ink4);font-weight:400}
+.cl-powered{margin-left:auto;font-size:10px;color:var(--ink4);white-space:nowrap}
+
 </style>
 </head>
 <body data-client="ccb">
 
 <div class="demo-bar">
-  <b>WPS Comate · KA 金融与专业服务定制演示</b>
-  <span class="ghost">演示控制条（非产品界面）</span>
+  <b>客户专属定制版 · 金融与专业服务行业演示</b>
+  <span class="ghost">由 WPS Comate 提供技术支持 · 演示控制条（非产品界面）</span>
   <div class="demo-seg" id="clientSeg"></div>
   <div class="demo-seg" id="protoSeg"></div>
   <span class="sp"></span>
@@ -798,10 +819,7 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
       </span>
     </div>
-    <div class="sb-brand">
-      <svg class="comate-mark" aria-hidden="true" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12.261 3.24316L20.7799 3.95241C22.8751 5.35753 24.0687 6.15892 24.3596 6.35491L24.3814 6.37021C24.3988 6.38164 24.41 6.3901 24.4195 6.39535L24.4273 6.40153L24.4318 6.4054L24.4462 6.41202C24.5585 6.48004 25.3008 6.92308 26.0509 7.3723L26.1794 7.45015L26.307 7.52638C27.0081 7.94616 27.6565 8.33419 27.7281 8.3764L27.7348 8.38097C27.7348 8.38097 29.6726 9.44671 30.3584 11.316C30.7838 12.4749 29.9824 15.7523 29.3139 18.2551L29.2493 18.4957C28.8652 19.9183 28.5417 21.0491 28.5413 21.3191C28.5417 21.6571 28.404 22.7019 28.2089 23.7436L28.1812 23.8923C27.9481 25.1055 27.6451 26.2717 27.3974 26.2733C26.9287 26.274 25.6669 26.274 25.3476 26.2742C25.2254 26.274 24.7799 26.2742 24.0068 26.2749L23.5496 25.4833C25.8118 23.0949 26.3414 19.4177 24.6123 16.4249C22.5036 12.7755 17.835 11.5255 14.1827 13.6325C10.5304 15.7395 9.27947 20.4045 11.3881 24.0539C11.7481 24.6769 12.3949 25.3848 13.3286 26.1777C13.7544 26.5399 13.8458 27.1616 13.5406 27.6309L9.11738 34.4363C8.78253 34.9506 8.09232 35.0985 7.57761 34.7639C7.53954 34.7387 7.50213 34.711 7.46795 34.6815C4.63846 32.6534 3.31577 30.7917 2.41406 29.2311C-2.5556 20.63 0.39381 9.63125 9.0015 4.66546L12.261 3.24316Z" fill="url(#comateGrad0_sb)"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M33.5847 11.2449C38.2771 19.3658 35.9092 29.6287 28.3857 34.9281C28.0077 35.1934 27.4884 35.1032 27.2215 34.7265C27.2123 34.7146 27.2051 34.7015 27.1959 34.6898L22.4714 27.1654C22.2764 26.854 22.3459 26.4479 22.6315 26.219C23.3706 25.6255 23.8926 25.1168 24.1989 24.6897C27.4285 20.8205 27.989 14.9976 25.1846 10.144C21.791 4.27086 14.7015 1.94927 9.02783 4.71076L9 4.66258C17.6093 -0.304125 28.6152 2.64393 33.5847 11.2449Z" fill="url(#comateGrad1_sb)"/> <defs> <linearGradient id="comateGrad0_sb" x1="6.67939" y1="34.8782" x2="17.8015" y2="4.98633" gradientUnits="userSpaceOnUse"> <stop offset="0.00041999" stop-color="#937EE6"/> <stop offset="1" stop-color="#4526BF"/> </linearGradient> <linearGradient id="comateGrad1_sb" x1="31.5404" y1="6.69946" x2="11.7128" y2="15.1675" gradientUnits="userSpaceOnUse"> <stop offset="0.000952661" stop-color="#FF9999"/> <stop offset="1" stop-color="#D921B6"/> </linearGradient> </defs> </svg>
-      <span class="name">WPS Comate</span>
-    </div>
+    <div class="sb-brand" id="sbBrand"></div>
     <div class="sb-ver"><span>5.13.2 · 专属版</span><span class="client-pill" id="sbClient"></span></div>
 
     <button class="new-task" id="btnNew"><span class="plus">+</span> 新任务 <span class="mini-tag rt" id="newTag"></span></button>
@@ -16493,10 +16511,24 @@ function openModelMenu(anchor){
 }
 addEventListener('click',ev=>{const m=$('#modelMenu');if(m.classList.contains('on')&&!ev.target.closest('#modelMenu')&&!ev.target.closest('#btnModel'))m.classList.remove('on');});
 
+
+/* ==================== 客户专属定制版：品牌层级 ==================== */
+function poweredBy(){ return `<span class="sb-powered">${comateSVG}<span>由 WPS Comate 提供技术支持</span></span>`; }
+function heroText(c){ return String(c.hero).replace(/[，,]\s*WPS Comate 帮你办\s*$/,'').replace(/WPS Comate 帮你办/g,'').trim(); }
+function clientLogoBig(){ const c=C(), src=LOGO_MAP[c.logoImg];
+  return src?`<img class="hero-logo" src="${src}" alt="${esc(c.clientFull)}">`:`<span class="logo-word">Win.d</span>`; }
+function sbBrandHTML(){ const c=C(), src=LOGO_MAP[c.logoImg];
+  return `<div class="sb-client-logo">${src?`<img src="${src}" alt="${esc(c.clientFull)}">`:`<span class="sb-client-name">${esc(c.short)}</span>`}</div>
+    <span class="sb-client-name">${esc(c.short)} · 专属定制版</span>${poweredBy()}`; }
+function miniClientLogo(){ const c=C(), src=LOGO_MAP[c.logoImg];
+  return src?`<img class="pg-logo" src="${src}" alt="${esc(c.clientFull)}">`:''; }
+
 /* ==================== RENDER SHELL ==================== */
 function renderShell(){
   document.body.dataset.client=S.client;
   const c=C();
+  document.title = c.short+' 专属定制版 · 由 WPS Comate 提供技术支持';
+  $('#sbBrand').innerHTML = sbBrandHTML();
   $('#clientSeg').innerHTML = Object.entries(DATA).map(([k,v])=>`<button class="${k===S.client?'on':''}" data-c="${k}">${esc(v.short)}</button>`).join('');
   $('#protoSeg').innerHTML = [["home", "首页"], ["experts", "数字员工"], ["skills", "技能"], ["wiki", "Wiki"], ["data", "数据"], ["worklib", "工作库"], ["review", "任务审阅"], ["client", "客户端工作台"], ["audit", "AI 审阅"]].map(([v,t])=>`<button class="${S.view===v?'on':''}" data-p="${v}">${t}</button>`).join('');
   $('#sbClient').innerHTML = (LOGO_MAP[c.logoImg]?`<img class="logo-mini" src="${LOGO_MAP[c.logoImg]}" alt="${esc(c.short)}">`:'')+`<span class="cname">${esc(c.short)}</span>`;
@@ -16508,7 +16540,7 @@ function renderShell(){
   $('#userAvatar').textContent = c.user.name[0];
   $('#userName').textContent = c.user.name;
   $('#userDept').textContent = c.user.dept;
-  $('#brandBanner').innerHTML = `${clientLogo()}<span>${esc(c.clientFull)} · Comate 专属版</span><span class="sep"></span><span>${esc(c.bannerNote)}</span><span class="arrow">›</span>`;
+  $('#brandBanner').innerHTML = `${clientLogo()}<span>${esc(c.clientFull)} · 专属定制版</span><span class="sep"></span><span>${esc(c.bannerNote)}</span><span class="powered">由 WPS Comate 提供技术支持</span><span class="arrow">›</span>`;
 }
 
 /* ==================== HOME ==================== */
@@ -16553,7 +16585,8 @@ function renderHome(){
   const shortList = sc ? sc.cmdShort : m.cmdShort;
   const tplList = sc ? sc.templates : m.templates;
   return `<div class="home-hero">
-    <h1 class="hero-title">${comateSVG}<span>${esc(c.hero)}</span></h1>
+    <h1 class="hero-title">${clientLogoBig()}<span>${esc(heroText(c))}</span></h1>
+    <div class="hero-powered">${comateSVG}<span>由 WPS Comate 提供技术支持 · ${esc(c.short)}专属定制版</span></div>
     <div class="mode-pills">${c.modes.map((x,i)=>`<button class="${i===S.mode?'on':''}" data-mode="${i}">${x.icon.startsWith("<svg") ? x.icon : esc(x.icon)} ${esc(x.label)}</button>`).join('')}</div>
   </div>
   <div class="composer">
@@ -16583,7 +16616,7 @@ function renderHome(){
   <div class="sec-head"><h3>推荐指令</h3></div>
   <div class="cmd-grid">${cmdList.map((t,i)=>`<button class="cmd-card" data-cmd="${esc(t)}"><span>${esc((shortList&&shortList[i])||t)}</span><span class="arr">↗</span></button>`).join('')}</div>
   <div class="sec-head"><h3>推荐模板</h3><button class="more" id="btnMoreTpl">更多 ›</button></div>
-  <div class="tpl-grid">${tplList.map((t,i)=>`<button class="tpl-card" data-tpl="${esc(t.title)}">${tplShot(t,i)}<div class="tpl-sign"><span class="tpl-title">${esc(t.title)}</span><span class="tpl-by">${comateSVG}<span>Comate 精品方案</span></span></div></button>`).join('')}</div>`;
+  <div class="tpl-grid">${tplList.map((t,i)=>`<button class="tpl-card" data-tpl="${esc(t.title)}">${tplShot(t,i)}<div class="tpl-sign"><span class="tpl-title">${esc(t.title)}</span><span class="tpl-by">${miniClientLogo()}<span>${esc(c.short)}专属方案</span><span class="tpl-powered">· WPS Comate 技术支持</span></span></div></button>`).join('')}</div>`;
 }
 function bindHome(){
   $$('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=+b.dataset.mode; S.scene=0; S.result=null; render();});
@@ -16850,7 +16883,7 @@ function renderWorklib(){
       (S.wkFileNav==='全部文件'||({'云文档':['云文档'],'本地文件':['本地']}[S.wkFileNav]||[]).includes(f.source)) &&
       (!S.wkQuery||f.name.includes(S.wkQuery)));
     body=`<div class="pg-filewrap">
-        <div class="pg-filenav"><div class="h">Comate产物</div>
+        <div class="pg-filenav"><div class="h">${esc(PG().short)}专属交付产物</div>
           ${navs.map(x=>`<button class="${S.wkFileNav===x?'on':''}" data-pg="wk-filenav" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
         <div class="pg-filemain">
           <div class="pg-filetop"><span class="pg-fileh">文件名称</span><span class="sp"></span>
@@ -17094,7 +17127,7 @@ function renderClient(){
   return `<div class="pf cl">
     <div class="cl-tabs">${tabs}</div>
     <div class="cl-top"><div class="brand">${protoLogo()} ${esc(c.brand)}</div>
-      <div class="search">🔍 搜索案件、合同范本、法规条款，或问 Comate…</div>
+      <div class="search">🔍 搜索案件、合同范本、法规条款，或问专属助手…</div>
       <div class="right"><span>2026年12月24日 · 周四</span>${pfChip('保密墙已开启','g')}<span>${esc(p.short)}知识库 V8</span><span class="ava">${esc(C().user.name[0])}</span></div></div>
     <div class="cl-body">
       <div class="cl-side">${[['工作台','▦'],['文件','▤'],['消息','✉'],['日历','▣'],['套件','◈'],['应用','⊞']].map(([n,i])=>`<div class="it ${n==='工作台'?'on':''}" data-act="cl-side"><span class="i">${i}</span>${n}</div>`).join('')}</div>
@@ -17104,7 +17137,7 @@ function renderClient(){
           <div class="cl-role"><span class="cur" data-act="cl-role">${esc(role)} · ${esc(C().user.name)} ▾</span>
             <div class="menu ${S.clMenu?'on':''}">${c.roles.map((x,i)=>`<button data-act="cl-role-pick" data-i="${i}">${esc(x)}${i===S.clRole?' ✓':''}</button>`).join('')}</div></div>
           <span style="font-size:11.5px;color:var(--ink3)">早上好，${esc(C().user.name)}，当前有 2 项 AI 初稿待确认、1 份待${esc(role)}复核</span></div>
-        <div class="cl-comate">${protoLogo()} <b>Comate</b> <span>交办任务：梳理${esc(sp.todo[0])}新增文件，按${esc(p.short)}模板出具${esc(role)}清单…</span></div>
+        <div class="cl-comate">${protoLogo()} <b>${esc(p.short)}专属工作台</b> <span>交办任务：梳理${esc(sp.todo[0])}新增文件，按${esc(p.short)}模板出具${esc(role)}清单…</span><span class="cl-powered">WPS Comate 技术支持</span></div>
         <div class="cl-grid">
           <div>
             <div class="cl-card"><div class="ch"><h3>今天先处理</h3><span class="sub" style="font-size:11px;color:var(--ink3)">${esc(role)} · 在办 12 项</span></div>${todo}</div>
@@ -17145,15 +17178,15 @@ function renderAudit(){
       <div class="db">${esc(d[2])}</div><div class="dc">${esc(d[3])}</div></div>`).join('');
   return `<div class="pf au">
     <div class="au-menu"><b>文件</b><span>开始</span><span>插入</span><span>数据</span><span>公式</span><span>审阅</span><span>视图</span><span>协作</span>
-      <span style="margin-left:auto;color:var(--brand-ink);font-weight:650">${protoLogo()} Comate · ${esc(a.sheet)}</span></div>
+      <span style="margin-left:auto;color:var(--brand-ink);font-weight:650">${protoLogo()} ${esc(a.sheet)} · WPS Comate 技术支持</span></div>
     <div class="au-formula"><span>${esc(sel)}</span><span class="fx">fx ${esc(a.formula.replace('D6,E6', 'D'+sel.slice(1)+',E'+sel.slice(1)))}</span>
-      <span>by Comate · ${esc(p.short)}标准条款库已挂载</span></div>
+      <span>WPS Comate 技术支持 · ${esc(p.short)}标准条款库已挂载</span></div>
     <div class="au-body">
       <div class="au-files"><div class="h">项目协作目录</div>${a.files.map((x,i)=>`<div class="f ${i===0?'on':''}" data-act="au-file">${esc(x)}</div>`).join('')}
         <div style="font-size:10.5px;color:var(--ink3);line-height:1.8;margin-top:16px">仅${esc(p.short)}项目组成员可见 · 修订留痕已开启</div></div>
       <div class="au-sheet"><table class="au-grid">${head}${title}${thead}${rows}${empty}</table></div>
       <div class="au-panel">
-        <div class="ph">${protoLogo()} Comate · 条款比对</div>
+        <div class="ph">${protoLogo()} ${esc(p.short)}专属 · 条款比对</div>
         <div class="cond">${esc(a.sheet)}条件 · ${esc(p.short)}标准条款库 V2026.12 已挂载 ｜ 已设定单 ${esc(sel)} ｜ 人工确认定位 ${esc(sel)}</div>
         <div style="display:flex;gap:8px;font-size:11px;color:var(--ink3);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px">
           <span>读取资料 ✓</span><span>条款比对 ✓</span><span>范本比对 ✓</span><span>人工确认定位</span></div>
@@ -17224,7 +17257,7 @@ function pgMenuDrawer(view,label,idx){
       title='文件 · '+f.name;
       rows=[['关联任务',f.task],['来源',f.source],['更新时间',f.updated],['所有者',f.owner],
             ['所属机构',c.clientFull],['数据边界',c.dataFlow]];
-      desc='Comate 产物按'+p.short+'岗位权限归档，引用溯源到原文页码与生效版本；禁止跨保密域外发。';
+      desc='专属交付产物按'+p.short+'岗位权限归档，引用溯源到原文页码与生效版本；禁止跨保密域外发。';
       btn='切换到文件页'; act="S.wkT1='文件'";
     }else{
       title='应用分类 · '+label;
@@ -17302,6 +17335,7 @@ function renderReport(){
   const c=C();
   const rows=c.valueTable.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
   openDrawer('行业版定制锚点 · '+c.clientFull, `
+    ${pgDrBrand()}
     <p style="font-size:14px;color:var(--ink2);margin-top:0;line-height:1.8">${esc(c.reportIntro)}</p>
     <div class="report-grid">${c.pillars.map((p,i)=>`<div class="rc"><h4><span class="num">${i+1}</span>${esc(p[0])}</h4><p>${esc(p[1])}</p></div>`).join('')}</div>
     <h4 class="h4">痛点 → Agent 解法 → 解放的高价值工作</h4>
@@ -17471,7 +17505,7 @@ async function exportPNG(){
     const cn=C().short;
     const vn=drawerOn ? ($('#dTitle').textContent.split('·')[0].trim()||'汇报视图')
       : ({home:'首页',experts:'数字员工',skills:'技能与链接器'}[S.view]||S.view);
-    const name=`WPS Comate · ${cn} · ${vn.replace(/[\\/:*?"<>|]/g,'_')} · 16x9.png`;
+    const name=`${cn}专属定制版 · ${vn.replace(/[\\/:*?"<>|]/g,'_')} · 16x9.png`;
     const info=await helperPing(700);
     let helperOn=false;
     if(info && info.ok){
