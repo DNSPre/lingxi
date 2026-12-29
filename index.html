@@ -806,6 +806,18 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
 .pg-detail-top .pg-brandmark{width:4px;height:14px;border-radius:2px}
 .brand-banner .cname{background:var(--brand);color:#fff;border-color:var(--brand)}
 
+
+/* ===== 侧栏品牌区排版收敛：LOGO + 一行副信息 ===== */
+.sb-brand{flex-direction:column;align-items:flex-start;gap:0;padding:14px 10px 10px}
+.sb-client-logo{height:36px}
+.sb-client-logo img{height:34px;max-width:186px}
+.sb-brand-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:7px;font-size:10.5px;color:var(--ink3);white-space:nowrap}
+.sb-tech{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink4)}
+.sb-tech .comate-mark{width:11px;height:11px;opacity:.5}
+.sb-ver{display:none}
+.bb-mark{width:4px;height:16px;border-radius:2px;background:var(--brand);flex:none}
+.home-hero{padding-top:34px}
+
 </style>
 </head>
 <body data-client="ccb">
@@ -16529,8 +16541,8 @@ function heroText(c){ return String(c.hero).replace(/[，,]\s*WPS Comate 帮你�
 function clientLogoBig(){ const c=C(), src=LOGO_MAP[c.logoImg];
   return src?`<img class="hero-logo" src="${src}" alt="${esc(c.clientFull)}">`:`<span class="logo-word">Win.d</span>`; }
 function sbBrandHTML(){ const c=C(), src=LOGO_MAP[c.logoImg];
-  return `<div class="sb-client-logo">${src?`<img src="${src}" alt="${esc(c.clientFull)}">`:`<span class="sb-client-name">${esc(c.short)}</span>`}</div>
-    <span class="sb-client-name">${esc(c.short)} · 专属定制版</span>${poweredBy()}`; }
+  return `<div class="sb-client-logo">${src?`<img src="${src}" alt="${esc(c.clientFull)}">`:`<span>${esc(c.short)}</span>`}</div>
+    <div class="sb-brand-meta"><span>专属定制版 · v5.13.2</span><span class="sb-tech">${comateSVG}WPS Comate 技术支持</span></div>`; }
 function miniClientLogo(){ const c=C(), src=LOGO_MAP[c.logoImg];
   return src?`<img class="pg-logo" src="${src}" alt="${esc(c.clientFull)}">`:''; }
 
@@ -16543,7 +16555,7 @@ function renderShell(){
   $('#clientSeg').innerHTML = Object.entries(DATA).map(([k,v])=>`<button class="${k===S.client?'on':''}" data-c="${k}">${esc(v.short)}</button>`).join('');
   $('#protoSeg').innerHTML = [["home", "首页"], ["experts", "数字员工"], ["skills", "技能"], ["wiki", "Wiki"], ["data", "数据"], ["worklib", "工作库"], ["review", "任务审阅"], ["client", "客户端工作台"], ["audit", "AI 审阅"]].map(([v,t])=>`<button class="${S.view===v?'on':''}" data-p="${v}">${t}</button>`).join('');
   $('#sbClient').innerHTML = `<span class="cname">${esc(c.short)}</span>`;
-  $('#newTag').textContent = c.short;
+  $('#newTag').textContent = '专属';
   $('#btnNew').classList.toggle('on', S.view==='home');
   $('#nav').innerHTML = [...c.nav, ...(EXTRA_NAV[S.client]||[])].map(n=>`<button class="nav-item ${S.view===n.view?'on':''}" data-view="${n.view}" data-label="${esc(n.label)}">
     ${n.icon}<span>${esc(n.label)}</span><span class="sub">${esc(n.sub||'')}</span></button>`).join('');
@@ -16551,7 +16563,7 @@ function renderShell(){
   $('#userAvatar').textContent = c.user.name[0];
   $('#userName').textContent = c.user.name;
   $('#userDept').textContent = c.user.dept;
-  $('#brandBanner').innerHTML = `<span class="cname">${esc(c.short)}</span><span>${esc(c.clientFull)} · 专属定制版</span><span class="sep"></span><span>${esc(c.bannerNote)}</span><span class="powered">由 WPS Comate 提供技术支持</span><span class="arrow">›</span>`;
+  $('#brandBanner').innerHTML = `<span class="bb-mark"></span><span>${esc(c.clientFull)} · 专属定制版</span><span class="sep"></span><span>${esc(c.bannerNote)}</span><span class="arrow">›</span>`;
 }
 
 /* ==================== HOME ==================== */
@@ -16597,7 +16609,6 @@ function renderHome(){
   const tplList = sc ? sc.templates : m.templates;
   return `<div class="home-hero">
     <h1 class="hero-title">${clientLogoBig()}<span>${esc(heroText(c))}</span></h1>
-    <div class="hero-powered">${comateSVG}<span>由 WPS Comate 提供技术支持 · ${esc(c.short)}专属定制版</span></div>
     <div class="mode-pills">${c.modes.map((x,i)=>`<button class="${i===S.mode?'on':''}" data-mode="${i}">${x.icon.startsWith("<svg") ? x.icon : esc(x.icon)} ${esc(x.label)}</button>`).join('')}</div>
   </div>
   <div class="composer">
