@@ -890,6 +890,12 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
 .hero-ip .logo-word{font-size:13px;font-weight:700;color:var(--brand-ink)}
 .hero-title .hg-dot{display:none}
 
+
+/* ===== 欢迎语形象位：直接展示客户 LOGO（无圆形外壳） ===== */
+.hero-title .hero-logo{height:34px;width:auto;max-width:112px;object-fit:contain;object-position:left center;flex:none}
+.hero-title .logo-word{font-size:18px;font-weight:700;color:var(--brand-ink);flex:none}
+.hero-ip,.hero-title .hg-dot{display:none}
+
 </style>
 </head>
 <body data-client="ccb">
@@ -16707,7 +16713,7 @@ function renderHome(){
   const shortList = sc ? sc.cmdShort : m.cmdShort;
   const tplList = sc ? sc.templates : m.templates;
   return `<div class="home-hero">
-    <h1 class="hero-title"><span class="hero-ip">${clientLogoBig()}</span>${esc((SCENE_DESC[S.client]||{}).greet||'')}</h1>
+    <h1 class="hero-title">${clientLogoBig()}${esc((SCENE_DESC[S.client]||{}).greet||'')}</h1>
     <div class="mode-pills">${c.modes.map((x,i)=>`<button class="${i===S.mode?'on':''}" data-mode="${i}">${x.icon.startsWith("<svg") ? x.icon : esc(x.icon)} ${esc(x.label)}</button>`).join('')}</div>
   </div>
   <div class="composer">
