@@ -871,6 +871,17 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
 .db-i{width:17px;height:17px;border-radius:5px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font-size:10px;flex:none}
 .db-d{font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0}
 
+
+/* ===== Hero 主视觉：豆包式大字问候语 ===== */
+.home-hero{padding-top:30px}
+.hero-title{font-size:28px;font-weight:700;letter-spacing:-.4px;margin:0 0 22px;line-height:1.35}
+.hero-title .hg-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);display:inline-block;margin-right:12px;vertical-align:middle;box-shadow:0 0 0 5px var(--brand-soft)}
+.hero-greet{display:none}
+/* 状态行口语化后保持单行 */
+.state-bar{white-space:nowrap;overflow:hidden}
+.state-bar button{flex:none}
+.state-bar .sb-right{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 </style>
 </head>
 <body data-client="ccb">
@@ -16688,8 +16699,7 @@ function renderHome(){
   const shortList = sc ? sc.cmdShort : m.cmdShort;
   const tplList = sc ? sc.templates : m.templates;
   return `<div class="home-hero">
-    <h1 class="hero-title">${clientLogoBig()}<span>${esc(heroText(c))}</span></h1>
-    <p class="hero-greet">${esc((SCENE_DESC[S.client]||{}).greet||'')}</p>
+    <h1 class="hero-title"><span class="hg-dot"></span>${esc((SCENE_DESC[S.client]||{}).greet||'')}</h1>
     <div class="mode-pills">${c.modes.map((x,i)=>`<button class="${i===S.mode?'on':''}" data-mode="${i}">${x.icon.startsWith("<svg") ? x.icon : esc(x.icon)} ${esc(x.label)}</button>`).join('')}</div>
   </div>
   <div class="composer">
@@ -16713,8 +16723,8 @@ function renderHome(){
   <div class="state-bar">
     <button id="stCloud">◈ ${esc(c.cloud)} ${c.logoImg==='wind'?'▾':''}</button>
     <button id="stWork">▣ ${esc(m.workspace)} ${c.logoImg==='wind'?'▾':''}</button>
-    <button id="stPerm">✓ ${esc(c.permText||'继承岗位权限 · 自动授权关闭')}</button>
-    <span class="sb-right">${logoWord()} ${esc(c.knowledge)}</span>
+    <button id="stPerm">✓ ${esc(String(c.permText||'按岗位权限 · 数据不出域').replace(/继承[^·]*权限/g,'按岗位权限').replace(/自动授权关闭/g,'人工确认'))}</button>
+    <span class="sb-right">${logoWord()} ${esc(String(c.knowledge||'').replace(/已挂载/g,'已接入'))}</span>
   </div>
   ${S.result ? `<div class="run-result"><div class="rh">✓ ${esc(S.result.title)}</div><div class="steps">${S.result.steps.map(x=>`<span class="step">${esc(x)}</span>`).join('')}</div><div class="out">${esc(S.result.out)}</div><div class="foot"><span>🛡 机构专属云内执行 · 数据不出域</span><span>📋 全程操作留痕 · ${esc(S.result.audit)}</span></div></div>`:''}
   <div class="tag-row">${c.tags.map((t,i)=>`<button class="tag-chip ${S.scene===i?'hi':''}" data-tag="${esc(t)}" data-si="${i}">${logoWord()} ${esc(t)}</button>`).join('')}</div>
