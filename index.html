@@ -882,6 +882,14 @@ button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid v
 .state-bar button{flex:none}
 .state-bar .sb-right{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+
+/* ===== 欢迎语形象位：客户 LOGO 圆形徽章（豆包虚拟 IP 头像位的客户专属版） ===== */
+.hero-ip{width:52px;height:52px;border-radius:50%;background:var(--brand-soft);border:1px solid var(--brand-line);
+  display:grid;place-items:center;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.045)}
+.hero-ip img{width:34px;height:34px;max-width:34px;max-height:34px;object-fit:contain}
+.hero-ip .logo-word{font-size:13px;font-weight:700;color:var(--brand-ink)}
+.hero-title .hg-dot{display:none}
+
 </style>
 </head>
 <body data-client="ccb">
@@ -16699,7 +16707,7 @@ function renderHome(){
   const shortList = sc ? sc.cmdShort : m.cmdShort;
   const tplList = sc ? sc.templates : m.templates;
   return `<div class="home-hero">
-    <h1 class="hero-title"><span class="hg-dot"></span>${esc((SCENE_DESC[S.client]||{}).greet||'')}</h1>
+    <h1 class="hero-title"><span class="hero-ip">${clientLogoBig()}</span>${esc((SCENE_DESC[S.client]||{}).greet||'')}</h1>
     <div class="mode-pills">${c.modes.map((x,i)=>`<button class="${i===S.mode?'on':''}" data-mode="${i}">${x.icon.startsWith("<svg") ? x.icon : esc(x.icon)} ${esc(x.label)}</button>`).join('')}</div>
   </div>
   <div class="composer">
